@@ -1,0 +1,60 @@
+/* TK Pembina — gaya halaman Operator. Warna aksen diatur lewat variabel --ac dan --tint (diisi oleh js/operator.js). */
+:root{--ink:#1E2447;--mut:#5B6285;--line:#E6E8F2;--ac:#4F46E5;--tint:#EEF0FF}
+*{box-sizing:border-box}
+body{margin:0;background:#F6F7FB;color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.5}
+h1,h2,h3{margin:0;font-weight:700}h1{font-size:30px;font-weight:800;letter-spacing:-.5px}
+a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+.app{display:flex;min-height:100vh}
+.sb{width:264px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:4px}
+.sb a,.sb button{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font:600 14px 'Plus Jakarta Sans',sans-serif;background:none;border:0;cursor:pointer;text-align:left}
+.sb a:hover,.sb button:hover{background:#F6F7FB}.sb a.on{background:var(--tint);color:var(--ac)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;padding:0 8px 20px}.brand b{width:36px;height:36px;border-radius:10px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.mn{flex:1;min-width:0;padding:28px 36px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:16px}
+.crumb{font-size:13px;color:var(--mut);font-weight:600}.me{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.ph1{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap}.ph1 p{margin:6px 0 0;color:var(--mut)}
+.cd{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.b{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:700 14px 'Plus Jakarta Sans',sans-serif;text-decoration:none;cursor:pointer}
+.b2{background:#fff;color:var(--ink);border:1px solid #D5D9E8}
+label.l{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+.in{width:100%;border:1px solid #D5D9E8;border-radius:12px;padding:11px 14px;font:500 14px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:#fff}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--ac);border-color:color-mix(in srgb,var(--ac) 45%,#fff);background:var(--tint);color:var(--ac);border-radius:14px;font-weight:700;font-size:13px;position:relative;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sw{position:relative;width:44px;height:26px;display:inline-block;flex-shrink:0}.sw input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:1}.sw span{position:absolute;inset:0;background:#CBD0E3;border-radius:99px;}.sw span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;}.sw input:checked+span{background:var(--ac)}.sw input:checked+span:before{transform:translateX(18px)}.sw input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.m{font-size:13px;color:var(--mut)}.row{display:flex;align-items:center;gap:12px}.g{display:grid;gap:18px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid #D5D9E8;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:22px}.tabs a,.tabs button{text-decoration:none;background:none;border:0;padding:10px 2px;font:700 14px 'Plus Jakarta Sans',sans-serif;color:var(--mut);cursor:pointer;position:relative}.tabs [aria-current=page]{color:var(--ac)}.tabs [aria-current=page]:after{content:'';position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--ac);border-radius:3px;transform-origin:left}
+.panel[hidden]{display:none}
+.tile{text-decoration:none;color:inherit}.tile:hover{box-shadow:0 10px 24px rgba(30,36,71,.1)}
+.pulse{}to{box-shadow:0 0 0 18px transparent}}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ac);flex-shrink:0}
+.kc{cursor:grab;}.kc:hover{box-shadow:0 10px 22px rgba(30,36,71,.12)}.col.over{outline:2px dashed var(--ac)}
+.paper{background:#FFFCF5;padding:40px 44px;box-shadow:0 14px 30px rgba(30,36,71,.07);position:relative}
+.serif{font-family:'Lora',serif}.editor{min-height:420px;padding:28px 32px;font-family:'Lora',serif;font-size:17px;line-height:1.9;outline:0}.editor:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.caret{display:inline-block;width:2px;height:20px;background:var(--ac);vertical-align:text-bottom;}
+.drop{border:2px dashed var(--ac);border-radius:14px;background:#fff;padding:30px;text-align:center;color:var(--ac);font-weight:700;cursor:pointer;display:block;}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal .h{text-align:center;font-size:13px;font-weight:700;color:var(--mut)}.cal .dc{min-height:92px;border:1px solid var(--line);border-radius:12px;padding:8px;font-size:13px}.cal .dc.today{border:2px solid var(--ac);}.cal .ev{background:var(--tint);color:var(--ac);border-radius:6px;font-size:11px;font-weight:700;padding:2px 6px;margin-top:4px}
+.msg{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 4px;display:flex;gap:12px;align-items:center;cursor:pointer;font:inherit;color:inherit}.msg[aria-pressed=true]{background:var(--tint)}
+.pv{background:#1E2447;color:#fff;padding:30px 36px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.lg{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:48px;background:#E8F0FE}.lg .cd{max-width:440px;padding:36px}.lg fieldset{border:0;padding:0;margin:16px 0 0}.lg legend{font-size:13px;font-weight:700;margin-bottom:6px}.lg .opt{display:flex;gap:10px;align-items:center;padding:8px 0}
+@media(max-width:1000px){.app{flex-direction:column}.sb{width:100%;flex-direction:row;flex-wrap:wrap;padding:12px}.brand{padding:0 8px}.mn{padding:20px}.g3,.g4{grid-template-columns:repeat(2,1fr)}.g2.rs{grid-template-columns:1fr}.lg{grid-template-columns:1fr;padding:20px}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* tambahan untuk versi PHP */
+.hello{background:var(--tint);border-color:transparent;padding:32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.role{display:inline-block;margin-top:12px;background:#fff;border-radius:99px;padding:5px 14px;font-weight:700;font-size:13px;color:var(--ac)}
+.tico{width:46px;height:46px;border-radius:14px;background:var(--tint);color:var(--ac);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rowi{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.rowi form{margin:0}
+.fs{border:1px solid var(--line);margin:0;min-width:0}.fs legend{font-weight:800;font-size:15px;padding:0 8px}
+.msgb{border-top:1px solid var(--line);padding:16px 0}.msgb form{margin:0}
+.flash{padding:12px 18px;border-radius:14px;font-weight:700;margin-bottom:18px}.flash.ok{background:#E2F5EC;color:#065F46}.flash.err{background:#FDE8E8;color:#9B1C1C}
+.lg .flash{margin:12px 0 0}.opt input{width:auto}
+a.tile:hover{text-decoration:none}
+@media(max-width:1000px){.crud,.g.rs{grid-template-columns:1fr!important}}
+
+.subnav{display:flex;flex-direction:column;gap:2px;margin:0 0 6px 34px;border-left:2px solid var(--line);padding-left:10px}
+.sb .subnav a{padding:7px 10px;font-size:13px;font-weight:600;color:var(--mut)}.sb .subnav a[aria-current=page]{color:var(--ac);background:var(--tint)}
+a.me{text-decoration:none;color:inherit}
+.pwd{max-width:520px}

@@ -1,0 +1,1 @@
+Taruh foto sekolah di folder ini bila perlu (foto yang diunggah operator otomatis masuk ke assets/uploads).

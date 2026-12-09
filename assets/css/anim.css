@@ -1,0 +1,225 @@
+(function () {
+    'use strict';
+
+    var $ = function (selector, root) {
+        return (root || document).querySelector(selector);
+    };
+
+    var $$ = function (selector, root) {
+        return Array.prototype.slice.call(
+            (root || document).querySelectorAll(selector)
+        );
+    };
+
+    /* =====================================
+       MENU NAVIGASI MOBILE
+    ===================================== */
+
+    var toggle = $('.nvt');
+    var list = $('#nvl');
+
+    function closeMobileMenu() {
+        if (!toggle || !list) return;
+
+        list.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    if (toggle && list) {
+        toggle.addEventListener('click', function (event) {
+            event.stopPropagation();
+
+            var opened = list.classList.toggle('open');
+
+            toggle.setAttribute(
+                'aria-expanded',
+                String(opened)
+            );
+        });
+
+        list.addEventListener('click', function (event) {
+            var link = event.target.closest('a');
+
+            if (link) {
+                closeMobileMenu();
+            }
+        });
+
+        document.addEventListener('click', function (event) {
+            if (
+                !list.contains(event.target) &&
+                !toggle.contains(event.target)
+            ) {
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 1000) {
+                closeMobileMenu();
+            }
+        });
+    }
+
+    /* =====================================
+       DROPDOWN PROFIL
+    ===================================== */
+
+    var dropdowns = $$('.nvd');
+
+    function closeDropdown(dropdown) {
+        var button = $('.nvp', dropdown);
+        var submenu = $('.nvs', dropdown);
+
+        dropdown.classList.remove('open');
+
+        if (button) {
+            button.setAttribute('aria-expanded', 'false');
+        }
+
+        if (submenu) {
+            submenu.hidden = true;
+        }
+    }
+
+    function openDropdown(dropdown) {
+        var button = $('.nvp', dropdown);
+        var submenu = $('.nvs', dropdown);
+
+        dropdown.classList.add('open');
+
+        if (button) {
+            button.setAttribute('aria-expanded', 'true');
+        }
+
+        if (submenu) {
+            submenu.hidden = false;
+        }
+    }
+
+    dropdowns.forEach(function (dropdown) {
+        var button = $('.nvp', dropdown);
+        var submenu = $('.nvs', dropdown);
+
+        if (!button || !submenu) return;
+
+        button.setAttribute('type', 'button');
+        button.setAttribute('aria-haspopup', 'true');
+        button.setAttribute('aria-expanded', 'false');
+
+        if (!submenu.id) {
+            submenu.id = 'submenu-profil';
+        }
+
+        button.setAttribute('aria-controls', submenu.id);
+
+        submenu.hidden = true;
+
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            var isOpen = dropdown.classList.contains('open');
+
+            dropdowns.forEach(function (otherDropdown) {
+                closeDropdown(otherDropdown);
+            });
+
+            if (!isOpen) {
+                openDropdown(dropdown);
+            }
+        });
+
+        submenu.addEventListener('click', function (event) {
+            var link = event.target.closest('a');
+
+            if (link) {
+                closeDropdown(dropdown);
+            }
+        });
+    });
+
+    document.addEventListener('click', function (event) {
+        dropdowns.forEach(function (dropdown) {
+            if (!dropdown.contains(event.target)) {
+                closeDropdown(dropdown);
+            }
+        });
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            dropdowns.forEach(function (dropdown) {
+                var button = $('.nvp', dropdown);
+                var wasOpen = dropdown.classList.contains('open');
+
+                closeDropdown(dropdown);
+
+                if (wasOpen && button) {
+                    button.focus();
+                }
+            });
+        }
+    });
+
+    /* =====================================
+       MODAL GALERI
+    ===================================== */
+
+    var modal = $('[data-modal]');
+
+    if (!modal) return;
+
+    var modalImage = $('[data-modal-image]', modal);
+    var modalTitle = $('[data-modal-title]', modal);
+    var modalDescription = $('[data-modal-description]', modal);
+
+    function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+    }
+
+    $$('[data-modal-open]').forEach(function (card) {
+        card.addEventListener('click', function () {
+            var image = card.getAttribute('data-image') || '';
+            var title = card.getAttribute('data-title') || '';
+            var description =
+                card.getAttribute('data-description') || '';
+
+            if (modalImage) {
+                modalImage.src = image;
+                modalImage.alt = title;
+            }
+
+            if (modalTitle) {
+                modalTitle.textContent = title;
+            }
+
+            if (modalDescription) {
+                modalDescription.textContent = description;
+            }
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+        });
+    });
+
+    $$('[data-modal-close]', modal).forEach(function (button) {
+        button.addEventListener('click', closeModal);
+    });
+
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
+    });
+
+})();
