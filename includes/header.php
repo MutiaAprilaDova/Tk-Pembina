@@ -11,7 +11,7 @@ $currentNav =$nav ?? '';
 $bodyTheme =$theme ?? 'home';
 
 $profilPages = ['profil', 'sambutan', 'visi-misi', 'tenaga', 'about'];
-$isProfilActive = in_array($currentNav, $profilPages, true);$ver = '20261209e';
+$isProfilActive = in_array($currentNav, $profilPages, true);$ver = '20261209i';
 ?>
 <!DOCTYPE html>
 <html lang="id" data-theme="<?= e($bodyTheme) ?>">
@@ -44,7 +44,7 @@ $isProfilActive = in_array($currentNav, $profilPages, true);$ver = '20261209e';
       </button>
 
       <nav class="nvl" id="mainNavLinks" aria-label="Navigasi Utama">
-        <a href="<?= e(url('index.php')) ?>" class="<?= $currentNav === 'beranda' ? 'on' : '' ?>">BERANDA</a>
+        <a href="<?= e(url('index.php')) ?>" class="<?= $currentNav === 'beranda' ? 'on' : '' ?>">Beranda</a>
 
         <div class="navdrop" id="profilDropdown" data-dropdown>
           <button
@@ -54,7 +54,7 @@ $isProfilActive = in_array($currentNav, $profilPages, true);$ver = '20261209e';
             aria-expanded="false"
             aria-haspopup="menu"
           >
-            <span>PROFIL</span>
+            <span>Profil</span>
             <span class="drop-arrow" aria-hidden="true">▾</span>
           </button>
 
@@ -67,11 +67,11 @@ $isProfilActive = in_array($currentNav, $profilPages, true);$ver = '20261209e';
           </div>
         </div>
 
-        <a href="<?= e(url('program.php')) ?>" class="<?= $currentNav === 'program' ? 'on' : '' ?>">PROGRAM</a>
-        <a href="<?= e(url('artikel.php')) ?>" class="<?= $currentNav === 'artikel' ? 'on' : '' ?>">ARTIKEL</a>
-        <a href="<?= e(url('galeri.php')) ?>" class="<?= $currentNav === 'galeri' ? 'on' : '' ?>">GALERI</a>
-        <a href="<?= e(url('event.php')) ?>" class="<?= $currentNav === 'event' ? 'on' : '' ?>">EVENT</a>
-        <a href="<?= e(url('kontak.php')) ?>" class="<?= $currentNav === 'kontak' ? 'on' : '' ?>">KONTAK</a>
+        <a href="<?= e(url('program.php')) ?>" class="<?= $currentNav === 'program' ? 'on' : '' ?>">Program</a>
+        <a href="<?= e(url('artikel.php')) ?>" class="<?= $currentNav === 'artikel' ? 'on' : '' ?>">Artikel</a>
+        <a href="<?= e(url('galeri.php')) ?>" class="<?= $currentNav === 'galeri' ? 'on' : '' ?>">Galeri</a>
+        <a href="<?= e(url('event.php')) ?>" class="<?= $currentNav === 'event' ? 'on' : '' ?>">Event</a>
+        <a href="<?= e(url('kontak.php')) ?>" class="<?= $currentNav === 'kontak' ? 'on' : '' ?>">Kontak</a>
       </nav>
     </div>
   </header>

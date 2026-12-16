@@ -21,11 +21,11 @@ $galeri  = list_or(rows('SELECT * FROM galeri ORDER BY id DESC LIMIT 4'), 4);
   <?php for ($k = 0; $k < 2; $k++) foreach (['Belajar', 'Bermain', 'Bertumbuh', 'Berkarya', 'Bernyanyi', 'Bereksplorasi'] as $w) echo "<span>$w</span><i></i>"; // diulang dua kali agar putarannya mulus ?>
 </div></div>
 
-<section class="sec" id="tentang">
+<section class="sec home-about" id="tentang" style="background:#fff">
   <div class="w split" style="grid-template-columns:1fr 1fr">
     <div>
       <p class="eyebrow">Tentang Kami</p>
-      <h2 style="margin:6px 0 14px"><?= e(SITE_NAME) ?></h2>
+      <h2 style="font-size:36px;margin:6px 0 14px"><?= e(SITE_NAME) ?></h2>
       <p><?= e(s('tentang_text', '[deskripsi singkat TK Pembina: lokasi, jenjang, dan pengelola]')) ?></p>
       <p style="margin-top:22px"><a class="btn dark" href="<?= e(url('about.php')) ?>">Selengkapnya</a></p>
     </div>
@@ -33,7 +33,7 @@ $galeri  = list_or(rows('SELECT * FROM galeri ORDER BY id DESC LIMIT 4'), 4);
   </div>
 </section>
 
-<section class="sec" style="background:#FFF6CC">
+<section class="sec home-history" style="background:#FFF6CC">
   <div class="w">
     <p class="eyebrow" style="text-align:center">Sejarah TK</p>
     <h2 style="margin:6px 0 10px;text-align:center">Perjalanan <?= e(SITE_NAME) ?></h2>
@@ -48,7 +48,7 @@ $galeri  = list_or(rows('SELECT * FROM galeri ORDER BY id DESC LIMIT 4'), 4);
   </div>
 </section>
 
-<section class="sec prog">
+<section class="sec prog home-program" style="background:#fff">
   <div class="w">
     <p class="eyebrow">Program Kami</p>
     <h2 style="margin:6px 0 28px;text-align:left">Keunggulan <?= e(SITE_NAME) ?></h2>
@@ -63,7 +63,7 @@ $galeri  = list_or(rows('SELECT * FROM galeri ORDER BY id DESC LIMIT 4'), 4);
   </div>
 </section>
 
-<section class="sec" style="background:#E3F7FF">
+<section class="sec home-gallery" style="background:#E3F7FF">
   <div class="w">
     <p class="eyebrow" style="text-align:center">Galeri</p>
     <h2 style="margin:6px 0 28px;text-align:center">Momen Bahagia Kami</h2>
@@ -71,7 +71,7 @@ $galeri  = list_or(rows('SELECT * FROM galeri ORDER BY id DESC LIMIT 4'), 4);
   </div>
 </section>
 
-<section class="sec"><div class="w">
+<section class="sec home-join" style="background:#fff"><div class="w">
   <div class="cta"><div><h2 style="font-size:28px">Yuk, bergabung dengan keluarga kami!</h2><p>Hubungi kami lewat Contact Us.</p></div><a class="btn blue" href="<?= e(url('kontak.php')) ?>">Contact Us</a></div>
 </div></section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

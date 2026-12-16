@@ -198,6 +198,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       box-shadow: 0 0 0 3px rgba(38, 137, 120, 0.15);
     }
 
+    .password-field {
+      position: relative;
+    }
+
+    .password-field input {
+      padding-right: 92px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      border: 0;
+      padding: 6px 2px;
+      background: transparent;
+      color: #268978;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .password-toggle:focus-visible {
+      outline: 2px solid #268978;
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
     .btn-login {
       width: 100%;
       height: 44px;
@@ -307,14 +335,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div class="form-group">
           <label for="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="Masukkan password"
-            autocomplete="current-password"
-            required
-          />
+          <div class="password-field">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              id="passwordToggle"
+              aria-label="Tampilkan password"
+              aria-pressed="false"
+            >Tampilkan</button>
+          </div>
         </div>
 
         <button type="submit" name="action" value="login" class="btn-login">
@@ -327,5 +364,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </form>
     </div>
   </div>
+  <script>
+    const passwordInput = document.getElementById('password');
+    const passwordToggle = document.getElementById('passwordToggle');
+
+    passwordToggle.addEventListener('click', () => {
+      const showPassword = passwordInput.type === 'password';
+      passwordInput.type = showPassword ? 'text' : 'password';
+      passwordToggle.textContent = showPassword ? 'Sembunyikan' : 'Tampilkan';
+      passwordToggle.setAttribute('aria-label', showPassword ? 'Sembunyikan password' : 'Tampilkan password');
+      passwordToggle.setAttribute('aria-pressed', String(showPassword));
+    });
+  </script>
 </body>
 </html>
