@@ -11,7 +11,7 @@ $currentNav =$nav ?? '';
 $bodyTheme =$theme ?? 'home';
 
 $profilPages = ['profil', 'sambutan', 'visi-misi', 'tenaga', 'about'];
-$isProfilActive = in_array($currentNav, $profilPages, true);$ver = '20261209i';
+$isProfilActive = in_array($currentNav, $profilPages, true);$ver = '20261216j';
 ?>
 <!DOCTYPE html>
 <html lang="id" data-theme="<?= e($bodyTheme) ?>">
@@ -27,6 +27,11 @@ $isProfilActive = in_array($currentNav, $profilPages, true);$ver = '20261209i';
   <link rel="stylesheet" href="<?= e(url('assets/css/anim.css?v=' . $ver)) ?>">
   <?php endif; ?>
   <script src="<?= e(url('assets/js/app.js?v=' . $ver)) ?>" defer></script>
+  <?php if ($currentNav === 'kontak'): ?>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
+  <script src="<?= e(url('assets/js/contact-map.js?v=' . $ver)) ?>" defer></script>
+  <?php endif; ?>
 </head>
 <body data-theme="<?= e($bodyTheme) ?>">
   <header class="nv" id="siteHeader">

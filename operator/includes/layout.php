@@ -47,6 +47,7 @@ function op_top(string $page, string $title): void
     <div class="brand"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="<?= OP_MENU['minat'][2] ?>"/></svg></b><?= e(SITE_NAME) ?></div>
     <nav aria-label="Menu operator" style="display:contents">
       <?php foreach (OP_MENU as $k => [$label, $file, $d]): ?>
+        <?php if ($k === 'minat') continue; ?>
         <a href="<?= e(url('operator/' . $file)) ?>"<?= $k === $page ? ' class="on" aria-current="page"' : '' ?>><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="<?= $d ?>"/></svg><?= e($label) ?></a>
         <?php if ($k === 'profil' && $page === 'profil'): $tabNow = $_GET['tab'] ?? 'visimisi'; ?>
           <div class="subnav"><?php foreach (OP_PROFIL_TABS as $tk => $tl): ?><a href="<?= e(url('operator/profil.php?tab=' . $tk)) ?>"<?= $tk === $tabNow ? ' aria-current="page"' : '' ?>><?= e($tl) ?></a><?php endforeach; ?></div>

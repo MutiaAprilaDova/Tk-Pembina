@@ -57,8 +57,10 @@ Di sisi operator, menu Profil juga punya pilihan di sidebar: Visi dan Misi, Tena
 ## Cara kerja singkat
 - **Satu header, satu footer.** Navigasi ada di `includes/header.php`, footer di `includes/footer.php`. Ubah sekali, berlaku di semua halaman.
 - **Isi footer, sambutan, profil, dan kontak** diatur dari menu Operator (tabel `pengaturan`). Selama masih kosong, website menampilkan tulisan `[placeholder]` sesuai desain.
+- **Lokasi peta di halaman Kontak** memakai Leaflet dan OpenStreetMap. Atur latitude dan longitude melalui menu Operator → Contact Us.
 - **Foto** diunggah lewat menu Operator. Saat mengubah data, centang "Hapus foto ini" untuk menghapus foto tanpa menghapus datanya, atau pilih file baru untuk menggantinya. Bila belum ada foto, kotak foto tetap tampil sebagai placeholder.
 - **Ganti password:** klik nama Anda di pojok kanan atas halaman operator (halaman Akun Saya).
+- **Sesi operator** berakhir setelah 15 menit tanpa aktivitas; masuk kembali untuk melanjutkan.
 - **Tema tiap halaman** (warna dan huruf judul) diatur dengan `$theme` di bagian atas file halaman, misalnya `$theme = 'hutan';`. Daftar tema ada di `assets/css/style.css` (`[data-theme=...]`).
 - **Menambah menu operator baru:** salin `operator/galeri.php`, ubah konfigurasi `$cfg` (nama tabel dan kolom), lalu daftarkan di `OP_MENU` pada `operator/includes/layout.php`.
 

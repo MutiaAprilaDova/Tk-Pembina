@@ -1,17 +1,16 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/includes/auth.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-if (!empty($_SESSION['operator']) && is_array($_SESSION['operator'])) {
+if (operator_user()) {
     redirect(url('operator/dashboard.php'));
 }
 
 $error = '';
-$info = '';
+$info = !empty($_SESSION['operator_session_expired'])
+    ? 'Sesi Anda berakhir setelah 15 menit tidak aktif. Silakan masuk kembali.'
+    : '';
+unset($_SESSION['operator_session_expired']);
 
 // Kredensial operator utama
 $expectedUsername = 'TK PEMBINA';
@@ -78,6 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($authenticatedUser) {
                 session_regenerate_id(true);
                 $_SESSION['operator'] = $authenticatedUser;
+                $_SESSION['operator_last_activity'] = time();
                 redirect(url('operator/dashboard.php'));
             } else {
                 $error = 'Username atau password salah.';

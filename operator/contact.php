@@ -1,6 +1,12 @@
 <?php
 require __DIR__ . '/includes/layout.php'; require __DIR__ . '/includes/crud.php';
-$g = [['title' => 'Informasi kontak sekolah', 'fields' => [['key' => 'kontak_alamat', 'label' => 'Alamat', 'ph' => '[alamat]'], ['key' => 'kontak_telepon', 'label' => 'Telepon', 'ph' => '[telepon]'], ['key' => 'kontak_email', 'label' => 'Email', 'ph' => '[email]']]]];
+$g = [['title' => 'Informasi kontak sekolah', 'fields' => [
+    ['key' => 'kontak_alamat', 'label' => 'Alamat', 'ph' => '[alamat]'],
+    ['key' => 'kontak_telepon', 'label' => 'Telepon', 'ph' => '[telepon]'],
+    ['key' => 'kontak_email', 'label' => 'Email', 'ph' => '[email]'],
+    ['key' => 'kontak_latitude', 'label' => 'Latitude lokasi peta', 'ph' => '-0.471133'],
+    ['key' => 'kontak_longitude', 'label' => 'Longitude lokasi peta', 'ph' => '100.757988'],
+]]];
 settings_handle('kontak', $g);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['_pesan'] ?? '') !== '') {
     if (!csrf_ok()) flash('Sesi form habis.', 'err');

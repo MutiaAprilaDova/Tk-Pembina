@@ -10,6 +10,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect(url('kontak.php'));
 }
 $title = 'Contact Us'; $nav = 'kontak'; $theme = 'pos';
+$mapLatitude = s('kontak_latitude', '-0.471133');
+$mapLongitude = s('kontak_longitude', '100.757988');
+$mapUrl = 'https://www.openstreetmap.org/?mlat=' . rawurlencode($mapLatitude)
+    . '&mlon=' . rawurlencode($mapLongitude)
+    . '#map=16/' . rawurlencode($mapLatitude) . '/' . rawurlencode($mapLongitude);
 require __DIR__ . '/includes/header.php';
 echo hero('Contact Us', 'Kami senang mendengar dari Anda.'), sec_open();
 ?>
@@ -23,7 +28,17 @@ echo hero('Contact Us', 'Kami senang mendengar dari Anda.'), sec_open();
   </form>
   <div class="grid">
     <div class="box c2" style="background:var(--p2)"><h3>Informasi Kontak</h3><p style="font-size:16px"><?= e(s('kontak_alamat', '[alamat]')) ?><br><?= e(s('kontak_telepon', '[telepon]')) ?><br><?= e(s('kontak_email', '[email]')) ?></p></div>
-    <?= ph_box(null, 'peta lokasi', 240, 4) ?>
+    <div
+      id="contactMap"
+      class="contact-map"
+      role="region"
+      aria-label="Peta lokasi TK Pembina"
+      data-latitude="<?= e($mapLatitude) ?>"
+      data-longitude="<?= e($mapLongitude) ?>"
+    ></div>
+    <p class="contact-map-link">
+      <a href="<?= e($mapUrl) ?>" target="_blank" rel="noopener noreferrer">Buka peta di OpenStreetMap</a>
+    </p>
   </div>
 </div>
 <?php echo sec_close(); require __DIR__ . '/includes/footer.php';
