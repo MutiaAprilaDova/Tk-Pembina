@@ -210,7 +210,7 @@ img {
   --hf: 'Caveat';
   --hw: 700;
 }
-
+~
 [data-theme=pesta] {
   --bg: #FFF5E1;
   --hero: radial-gradient(circle at 25px 0, #FF8FB1 24px, transparent 25px) 0 0/100px 36px repeat-x, radial-gradient(circle at 75px 0, #6FC3FF 24px, transparent 25px) 0 0/100px 36px repeat-x, #FFE9A8;

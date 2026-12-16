@@ -8,7 +8,7 @@ declare(strict_types=1);
 define('SITE_NAME', 'TK Pembina');
 
 // Database MySQL
-define('DB_DRIVER', getenv('TK_DB_DRIVER') ?: 'mysql');   // 'mysql' (default) atau 'sqlite' (hanya untuk uji coba)
+define('DB_DRIVER', getenv('TK_DB_DRIVER') ?: 'mysql');   
 define('DB_HOST', getenv('TK_DB_HOST') ?: 'localhost');
 define('DB_NAME', getenv('TK_DB_NAME') ?: 'tk_pembina');
 define('DB_USER', getenv('TK_DB_USER') ?: 'root');
